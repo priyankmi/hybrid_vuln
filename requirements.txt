@@ -1,0 +1,26 @@
+# Core dependencies
+pyyaml>=6.0
+requests>=2.31.0
+
+# SAST tool integrations
+# Note: CodeQL, Semgrep, and SonarQube are installed separately
+
+# LLM dependencies (optional - choose based on your setup)
+# For local inference with transformers:
+transformers>=4.35.0
+torch>=2.1.0
+accelerate>=0.24.0
+
+# For API-based inference:
+# requests is already included above
+
+# AST parsing
+javalang>=0.13.0
+
+# Development dependencies
+pytest>=7.4.0
+pytest-cov>=4.1.0
+black>=23.10.0
+flake8>=6.1.0
+mypy>=1.6.0
+

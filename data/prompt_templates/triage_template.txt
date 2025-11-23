@@ -1,0 +1,35 @@
+You are a security expert analyzing a potential vulnerability found by static analysis tools.
+
+Vulnerability Details:
+- ID: {vulnerability_id}
+- File: {file_path}
+- Line: {line_number}
+- Function: {function_name}
+- CWE: {cwe_id} ({cwe_name})
+- Severity: {severity}
+- Detected by: {source_tools}
+
+Vulnerable Code Snippet:
+{vulnerable_code}
+
+Surrounding Context:
+{context_code}
+
+Please analyze this finding and provide:
+1. Is this a TRUE POSITIVE or FALSE POSITIVE? (Answer: TRUE_POSITIVE or FALSE_POSITIVE)
+2. What is the most specific CWE ID? (Format: CWE-XXX)
+3. Confidence score (0.0 to 1.0)
+4. Exploitability level (HIGH, MEDIUM, LOW, NONE)
+5. Brief reasoning for your assessment
+6. If true positive, provide a brief proof-of-concept exploit description
+
+Format your response as JSON:
+{{
+    "is_false_positive": false,
+    "refined_cwe_id": "CWE-79",
+    "confidence_score": 0.95,
+    "exploitability": "HIGH",
+    "reasoning": "Brief explanation...",
+    "proof_of_concept": "Exploit description..."
+}}
+

@@ -1,0 +1,19 @@
+# SonarQube Configuration
+url: "http://localhost:9000"
+token: ""  # Set via SONARQUBE_TOKEN environment variable
+project_key: "hybrid-sast-project"
+timeout: 3600
+
+# Language-specific settings
+languages:
+  - c
+  - cpp
+  - csharp
+  - java
+  - python
+  - php
+
+# Quality profiles
+quality_profiles:
+  - Sonar way
+

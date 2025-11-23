@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  hybrid-sast:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../:/app
+      - ./reports:/app/reports
+      - ./scan-results:/app/scan-results
+    environment:
+      - SONARQUBE_TOKEN=${SONARQUBE_TOKEN:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+    command: python3 scripts/run_analysis.py /app/tests/fixtures --output-dir /app/reports
+
+  sonarqube:
+    image: sonarqube:community
+    ports:
+      - "9000:9000"
+    environment:
+      - SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+
+volumes:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:
+

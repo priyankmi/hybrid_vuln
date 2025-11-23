@@ -1,0 +1,17 @@
+# CodeQL Configuration
+executable_path: "codeql"
+database_path: "./codeql-db"
+timeout: 3600
+threads: 0  # 0 = use all available cores
+
+# Language-specific settings
+languages:
+  - cpp
+  - csharp
+  - java
+  - python
+
+# Query suites to use
+query_suites:
+  - security-and-quality
+

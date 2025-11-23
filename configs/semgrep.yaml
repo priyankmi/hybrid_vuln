@@ -1,0 +1,19 @@
+# Semgrep Configuration
+config: "auto"  # Options: auto, p/security-audit, p/owasp-top-ten, etc.
+timeout: 3600
+
+# Language-specific settings
+languages:
+  - c
+  - cpp
+  - csharp
+  - java
+  - python
+  - php
+
+# Rule categories
+categories:
+  - security
+  - correctness
+  - performance
+

@@ -1,0 +1,18 @@
+# LLM Configuration
+# Option 1: Local model
+model_path: "./models/llama3-8b"
+
+# Option 2: API endpoint (if using remote LLM)
+api_url: null  # e.g., "http://localhost:8000/v1/completions"
+api_key: null  # Set via LLM_API_KEY environment variable
+
+# Triage settings
+context_lines: 50
+batch_size: 10
+false_positive_threshold: 0.7
+
+# Model parameters
+temperature: 0.3
+max_tokens: 1000
+top_p: 0.9
+
